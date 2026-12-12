@@ -11,6 +11,7 @@ const NAV_ROUTES: readonly NavRoute[] = [
   { label: "Businesses", href: "/Businesses" },
   { label: "Community", href: "/Community" },
   { label: "About", href: "/About" },
+  { label: "Tools", href: "/Tools" }
 ] as const;
 
 export default function Navbar() {
