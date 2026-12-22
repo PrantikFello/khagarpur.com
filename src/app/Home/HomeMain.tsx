@@ -1,4 +1,5 @@
 "use client";
+
 import dynamic from "next/dynamic";
 
 // Disable SSR for components using React Query, Canvas, WebGL, or DOM APIs
@@ -16,8 +17,10 @@ const HomeCardsIterator = dynamic(
 export default function HomeMain() {
   return (
     <div className="w-full">
+
       <Hero />
       <HomeCardsIterator />
     </div>
   );
 }
+

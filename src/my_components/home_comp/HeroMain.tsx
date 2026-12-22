@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import InfiniteImageSlider from "@/my_components/InfiniteImageCarouselAuto/ImageSliderFunction";
 import { useImageSlider } from "./queries";
+import PlexusVisual from "@/components/Plexus";
 
 export default function Hero() {
   const { data, isLoading } = useImageSlider();
@@ -11,14 +12,14 @@ export default function Hero() {
   return (
     <section
       data-testid="hero-section"
-      className="snap_div box-pattern relative flex h-[100svh] w-full flex-col items-center justify-evenly overflow-hidden px-4 py-6 sm:py-10"
+      className="snap_div  relative flex h-[100svh] w-full flex-col items-center justify-evenly overflow-hidden px-4 py-6 sm:py-10"
     >
       {/* Ambient radial glow anchored behind the focal stack */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[50svh] w-[75vw] max-w-3xl -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-primary/15 blur-[90px]"
       />
-
+      <div className="absolute h-full w-full"> <PlexusVisual /></div>
       {/* Upper Focal Stack: Status Pill + Brutalist Hero Plaque */}
       <HeroTextBox />
 
