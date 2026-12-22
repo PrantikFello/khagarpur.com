@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 export const CONFIG = {
-    duration: 25,
+    duration: 30,
     defaultTime: 4.2,
     playbackRate: 0.5,
     magnify: 3.0,
@@ -16,8 +16,8 @@ export const CONFIG = {
     showGlow: true,
     showFaces: true,
     seamlessLoop: true,
-    faceThreshold: 0.2,
-    drift: 0.8,
+    faceThreshold: 0.25,
+    drift: 2.0,
     orbitSpeed: 0.2 as number,
     wobble: 0.2,
     color: "#7b8252",

@@ -1,5 +1,6 @@
 "use client";
 
+import { PlexusVisual } from "@/components/Plexus";
 import dynamic from "next/dynamic";
 
 // Disable SSR for components using React Query, Canvas, WebGL, or DOM APIs
@@ -17,6 +18,7 @@ const HomeCardsIterator = dynamic(
 export default function HomeMain() {
   return (
     <div className="w-full">
+      <div className="h-full w-full fixed"> <PlexusVisual /></div>
 
       <Hero />
       <HomeCardsIterator />
