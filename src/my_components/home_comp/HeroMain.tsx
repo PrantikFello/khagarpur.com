@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import InfiniteImageSlider from "@/my_components/InfiniteImageCarouselAuto/ImageSliderFunction";
 import { useImageSlider } from "./queries";
+import { GlyphRing } from "@/components/GlyphRing";
 
 
 export default function Hero() {
@@ -42,17 +43,22 @@ export default function Hero() {
     </section>
   );
 }
+const HERO_CONFIG = {
+  floatOffsetPx: 8,
+  floatDurationSec: 5,
+  textBackdropClass: "bg-primary-3",
+} as const;
 
 export function HeroTextBox() {
   return (
     <motion.div
-      animate={{ y: [0, 8, 0] }}
+      animate={{ y: [0, HERO_CONFIG.floatOffsetPx, 0] }}
       transition={{
-        duration: 5,
+        duration: HERO_CONFIG.floatDurationSec,
         repeat: Infinity,
         ease: "easeInOut",
       }}
-      className="relative z-20 flex w-full shrink-0 flex-col items-center justify-center"
+      className="relative z-20 flex w-full shrink-0 flex-col items-center justify-center bg-transparent"
     >
       {/* Compact Status Badge */}
       <div className="mb-4 inline-flex items-center gap-2 border-2 border-secondary bg-primary-2 px-3.5 py-1 shadow-[4px_4px_0_var(--color-secondary-4)] sm:mb-5">
@@ -62,38 +68,39 @@ export function HeroTextBox() {
         </span>
       </div>
 
-      {/* Animated Conic Border Wrapper */}
-      <div className="bg-animated-border relative w-full max-w-2xl p-[2px] shadow-[8px_8px_0_var(--color-secondary-4)] sm:w-auto sm:min-w-[48vw]">
-        {/* Resized Inner Plaque */}
-        <div className="relative flex flex-col items-center justify-center bg-primary-3 px-6 py-6 text-center sm:px-12 sm:py-9">
-          {/* Corner Hardware Ticks */}
-          <span
-            aria-hidden="true"
-            className="absolute top-2 left-2 h-2 w-2 border-t-2 border-l-2 border-accent-secondary"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute top-2 right-2 h-2 w-2 border-t-2 border-r-2 border-accent-secondary"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute bottom-2 left-2 h-2 w-2 border-b-2 border-l-2 border-accent-secondary"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute right-2 bottom-2 h-2 w-2 border-r-2 border-b-2 border-accent-secondary"
-          />
+      {/* Transparent Wrapper (Frame/Border Background Removed) */}
+      <div className="relative flex w-full max-w-2xl flex-col items-center justify-center bg-transparent px-6 py-6 text-center sm:w-auto sm:min-w-[48vw] sm:px-12 sm:py-9">
+        {/* Corner Hardware Ticks */}
+        <span
+          aria-hidden="true"
+          className="absolute top-2 left-2 h-2 w-2 border-t-2 border-l-2 border-accent-secondary"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute top-2 right-2 h-2 w-2 border-t-2 border-r-2 border-accent-secondary"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute bottom-2 left-2 h-2 w-2 border-b-2 border-l-2 border-accent-secondary"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute right-2 bottom-2 h-2 w-2 border-r-2 border-b-2 border-accent-secondary"
+        />
 
-          <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.35em] text-accent-secondary">
-            Welcome to
-          </p>
+        <p
+          className={`mb-2 inline-block px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.35em] text-accent-secondary ${HERO_CONFIG.textBackdropClass}`}
+        >
+          Welcome to
+        </p>
 
-          <h1 className="text-[clamp(2.25rem,6.5vw,5.5rem)] font-black italic uppercase leading-none tracking-tight text-secondary">
-            Khagarpur
-          </h1>
+        <h1
+          className={`inline-block px-4 py-1 text-[clamp(2.25rem,6.5vw,5.5rem)] font-black italic uppercase leading-none tracking-tight text-secondary ${HERO_CONFIG.textBackdropClass}`}
+        >
+          Khagarpur
+        </h1>
 
-          <div className="mt-4 h-1 w-20 bg-accent-primary" />
-        </div>
+        <div className="mt-4 h-1 w-20 bg-accent-primary" />
       </div>
     </motion.div>
   );
